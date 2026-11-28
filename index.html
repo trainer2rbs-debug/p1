@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuroraAuth — Login &amp; Sign Up</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative subtle gradient background shapes -->
+  <div class="background-effects" aria-hidden="true">
+    <div class="gradient-orb orb-one"></div>
+    <div class="gradient-orb orb-two"></div>
+    <div class="gradient-orb orb-three"></div>
+  </div>
+
+  <!-- Main centered container -->
+  <main class="auth-wrapper">
+    <section class="auth-card" aria-label="Authentication Portal">
+      <!-- Brand / Website Logo -->
+      <header class="brand-header">
+        <div class="logo-badge" aria-hidden="true">
+          <!-- Crisp SVG Shield/Spark Logo -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <span class="brand-name">AuroraAuth</span>
+      </header>
+
+      <!-- Global feedback banner for success, error, or info messages -->
+      <div id="formAlert" class="alert-banner" role="alert" aria-live="polite" hidden>
+        <span class="alert-icon" aria-hidden="true"></span>
+        <span class="alert-text"></span>
+      </div>
+
+      <!-- ==================== LOGIN VIEW ==================== -->
+      <div id="loginView" class="form-view is-active">
+        <div class="view-heading">
+          <h1>Welcome Back!</h1>
+          <p>Sign in to continue to your account.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <!-- Email Address -->
+          <div class="input-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-field">
+              <span class="field-icon" aria-hidden="true">
+                <!-- Mail icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="M22 7l-10 6L2 7" />
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span class="error-message" id="loginEmailError"></span>
+          </div>
+
+          <!-- Password -->
+          <div class="input-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-field">
+              <span class="field-icon" aria-hidden="true">
+                <!-- Lock icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="loginPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <span class="error-message" id="loginPasswordError"></span>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" />
+              <span class="custom-checkbox" aria-hidden="true"></span>
+              <span>Remember Me</span>
+            </label>
+            <a href="#forgot-password" id="forgotPasswordLink" class="text-link">
+              Forgot Password?
+            </a>
+          </div>
+
+          <!-- Login Button -->
+          <button type="submit" class="btn-primary">
+            <span>Login</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </form>
+
+        <p class="switch-prompt">
+          Don't have an account?
+          <button type="button" class="switch-btn" id="goToSignup">Sign Up</button>
+        </p>
+      </div>
+
+      <!-- ==================== SIGNUP VIEW ==================== -->
+      <div id="signupView" class="form-view" hidden>
+        <div class="view-heading">
+          <h1>Create Account</h1>
+          <p>Join us today — it only takes a minute.</p>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <!-- Full Name -->
+          <div class="input-group">
+            <label for="signupName">Full Name</label>
+            <div class="input-field">
+              <span class="field-icon" aria-hidden="true">
+                <!-- User icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="signupName"
+                name="fullName"
+                placeholder="Jane Doe"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <span class="error-message" id="signupNameError"></span>
+          </div>
+
+          <!-- Email Address -->
+          <div class="input-group">
+            <label for="signupEmail">Email Address</label>
+            <div class="input-field">
+              <span class="field-icon" aria-hidden="true">
+                <!-- Mail icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="M22 7l-10 6L2 7" />
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="signupEmail"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span class="error-message" id="signupEmailError"></span>
+          </div>
+
+          <!-- Password -->
+          <div class="input-group">
+            <label for="signupPassword">Password</label>
+            <div class="input-field">
+              <span class="field-icon" aria-hidden="true">
+                <!-- Lock icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="signupPassword"
+                name="password"
+                placeholder="Minimum 6 characters"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="signupPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <span class="error-message" id="signupPasswordError"></span>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="input-group">
+            <label for="signupConfirmPassword">Confirm Password</label>
+            <div class="input-field">
+              <span class="field-icon" aria-hidden="true">
+                <!-- Shield Check / Lock icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="signupConfirmPassword"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="signupConfirmPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <span class="error-message" id="signupConfirmPasswordError"></span>
+          </div>
+
+          <!-- Create Account Button -->
+          <button type="submit" class="btn-primary">
+            <span>Create Account</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="8.5" cy="7" r="4" />
+              <line x1="20" y1="8" x2="20" y2="14" />
+              <line x1="23" y1="11" x2="17" y2="11" />
+            </svg>
+          </button>
+        </form>
+
+        <p class="switch-prompt">
+          Already have an account?
+          <button type="button" class="switch-btn" id="goToLogin">Back to Login</button>
+        </p>
+      </div>
+
+      <!-- ==================== LOGGED-IN DEMO STATE ==================== -->
+      <div id="dashboardView" class="form-view" hidden>
+        <div class="success-profile">
+          <div class="avatar-circle" id="userAvatar" aria-hidden="true">U</div>
+          <h2 id="welcomeUserName">Hello, User!</h2>
+          <p id="welcomeUserEmail" class="user-email-badge"></p>
+          <p class="demo-note">
+            You are signed in to this frontend demo. Remember: localStorage is for
+            demonstration only and not secure for production authentication.
+          </p>
+          <button type="button" id="logoutBtn" class="btn-secondary">
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      <footer class="card-footer">
+        Frontend Demo &bull; Stored locally via <code>localStorage</code>
+      </footer>
+    </section>
+  </main>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
