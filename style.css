@@ -1,23 +1,22 @@
 /* =========================================================
-   AuroraAuth — Modern Blue & Purple Gradient Auth UI
+   RBS — Modern Purple & White Auth UI
    Responsive, Vanilla CSS with Smooth Animations
    ========================================================= */
 
 /* ---------- CSS Variables (Design Tokens) ---------- */
 :root {
-  --blue-primary: #3b82f6;
-  --blue-dark: #2563eb;
-  --purple-primary: #8b5cf6;
-  --purple-dark: #6d28d9;
-  --gradient-main: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
-  --gradient-hover: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #7c3aed 100%);
+  --purple-light: #a855f7;
+  --purple-primary: #7c3aed;
+  --purple-dark: #5b21b6;
+  --gradient-main: linear-gradient(135deg, #9333ea 0%, #7c3aed 50%, #5b21b6 100%);
+  --gradient-hover: linear-gradient(135deg, #7e22ce 0%, #6d28d9 50%, #4c1d95 100%);
 
-  --bg-page: #0f172a;
-  --card-bg: rgba(255, 255, 255, 0.96);
-  --text-dark: #1e293b;
-  --text-muted: #64748b;
-  --border-color: #cbd5e1;
-  --input-bg: #f8fafc;
+  --bg-page: #3b0764;
+  --card-bg: #ffffff;
+  --text-dark: #1e1035;
+  --text-muted: #6b5b82;
+  --border-color: #ddd6fe;
+  --input-bg: #faf8ff;
 
   --error-color: #dc2626;
   --error-bg: #fef2f2;
@@ -27,12 +26,12 @@
   --success-bg: #f0fdf4;
   --success-border: #bbf7d0;
 
-  --info-color: #1d4ed8;
-  --info-bg: #eff6ff;
-  --info-border: #bfdbfe;
+  --info-color: #6d28d9;
+  --info-bg: #f5f3ff;
+  --info-border: #ddd6fe;
 
-  --shadow-card: 0 25px 50px -12px rgba(15, 23, 42, 0.45);
-  --shadow-button: 0 10px 20px -6px rgba(99, 102, 241, 0.5);
+  --shadow-card: 0 25px 50px -12px rgba(46, 16, 101, 0.45);
+  --shadow-button: 0 10px 20px -6px rgba(124, 58, 237, 0.5);
   --radius-card: 24px;
   --radius-pill: 14px;
   --transition-fast: 0.2s ease;
@@ -60,7 +59,7 @@ body {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   min-height: 100vh;
   color: var(--text-dark);
-  background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 55%, #172554 100%);
+  background: radial-gradient(circle at top left, #6d28d9 0%, #4c1d95 50%, #2e1065 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -89,7 +88,7 @@ body {
 .orb-one {
   width: 380px;
   height: 380px;
-  background: radial-gradient(circle, #3b82f6, #1d4ed8);
+  background: radial-gradient(circle, #c084fc, #9333ea);
   top: -100px;
   left: -90px;
 }
@@ -97,7 +96,7 @@ body {
 .orb-two {
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle, #8b5cf6, #6d28d9);
+  background: radial-gradient(circle, #a855f7, #6d28d9);
   bottom: -120px;
   right: -100px;
   animation-delay: -4s;
@@ -106,10 +105,10 @@ body {
 .orb-three {
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, #6366f1, #4338ca);
+  background: radial-gradient(circle, #e9d5ff, #7c3aed);
   top: 45%;
   left: 55%;
-  opacity: 0.3;
+  opacity: 0.35;
   animation-delay: -8s;
 }
 
@@ -169,7 +168,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 18px -4px rgba(99, 102, 241, 0.55);
+  box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.55);
 }
 
 .logo-badge svg {
@@ -432,11 +431,11 @@ body {
 }
 
 .checkbox-label input:focus-visible + .custom-checkbox {
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
 }
 
 .text-link {
-  color: var(--blue-dark);
+  color: var(--purple-primary);
   text-decoration: none;
   font-weight: 500;
   transition: color var(--transition-fast);
@@ -476,7 +475,7 @@ body {
 .btn-primary:hover {
   background: var(--gradient-hover);
   transform: translateY(-2px);
-  box-shadow: 0 14px 24px -6px rgba(99, 102, 241, 0.6);
+  box-shadow: 0 14px 24px -6px rgba(124, 58, 237, 0.6);
 }
 
 .btn-primary:hover svg {
@@ -522,7 +521,7 @@ body {
   font-family: inherit;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--blue-dark);
+  color: var(--purple-primary);
   cursor: pointer;
   margin-left: 4px;
   transition: color var(--transition-fast);
@@ -563,8 +562,8 @@ body {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  background: #eef2ff;
-  color: #4338ca;
+  background: #f3e8ff;
+  color: #6b21a8;
   font-size: 0.82rem;
   font-weight: 500;
   margin-bottom: 16px;
@@ -581,15 +580,15 @@ body {
 .card-footer {
   margin-top: 22px;
   padding-top: 14px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #ede9fe;
   text-align: center;
   font-size: 0.75rem;
   color: var(--text-muted);
 }
 
 .card-footer code {
-  background: #f1f5f9;
-  color: #475569;
+  background: #f3e8ff;
+  color: #6b21a8;
   padding: 2px 6px;
   border-radius: 6px;
   font-size: 0.72rem;
